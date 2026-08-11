@@ -117,16 +117,16 @@ single-line comments.
 
 ### comment-stacked-dashes
 
-A run of 3 or more consecutive `--` lines must use `/* */` syntax instead.
-Up to 2 consecutive `--` lines is fine — a short remark reads fine as `--`.
+A run of 2 or more consecutive `--` lines must use `/* */` syntax instead
+(or carry an explicit `sql-lint:disable comment-stacked-dashes` exception).
+Only a single `--` line is allowed on its own.
 
 ```sql
 -- Bad: stacked dashes
--- spanning three
+-- spanning two
 -- or more lines
 
--- Good: 2 lines is fine
--- as a short remark
+-- Good: a single short remark
 
 /*
  * Good: block comment

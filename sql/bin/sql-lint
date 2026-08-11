@@ -250,10 +250,10 @@ sub check_stacked_dashes {
     my @out;
     my ($start, $end) = (0, 0);
 
-    # Up to 2 consecutive -- lines is allowed (a short two-line remark reads
-    # fine as --); only 3+ must become a /* */ block.
+    # Only a single -- line is allowed; 2+ consecutive lines must become a
+    # /* */ block (or carry an explicit sql-lint:disable exception).
     my $flush = sub {
-        return unless $start && ($end - $start) >= 2;
+        return unless $start && ($end - $start) >= 1;
         my $n = $end - $start + 1;
         maybe_finding(\@out, $lines, $file, $start, 'comment-stacked-dashes',
             "$n consecutive -- comment lines ($start-$end); use /* */ for multi-line comments");
